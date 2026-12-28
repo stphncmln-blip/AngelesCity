@@ -56,7 +56,7 @@ html:not(.js) #intro,html.rm #intro{display:none}
 
 /* ---------- header ---------- */
 .hd{position:fixed;left:0;right:0;top:0;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:color .4s,transform .5s var(--ease)}
-.hd.hide{transform:translateY(-110%)}
+.hd.hide{transform:none}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:42px;height:42px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
 .brand b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1}
@@ -707,7 +707,7 @@ html.rm .wgap{display:none}
 .tun{height:420vh}
 .gal{height:340vh}
 .cf{height:560vh}
-.ao-pin{height:340vh}
+@media (min-width:821px){.ao-pin{height:340vh}}
 .ao-ph::after{inset:-1px}
 .ao-ph{will-change:transform}
 
@@ -1196,7 +1196,7 @@ function frame(){
   let th='light';for(const s of G.themes){if(sy+40>=s.t&&sy+40<s.t+s.h)th=s.th}const light=th==='light';if(H.dataset.under!==th)H.dataset.under=th;
   // wipes overlap: a later light/dark section covers earlier ones
   hd.classList.toggle('light',light);
-  if(Math.abs(dv)>2&&!H.classList.contains('menu-open')){const dir=Math.sign(dv);if(dir!==lastDir){lastDir=dir;hd.classList.toggle('hide',dir>0&&sy>vh*.8)}}
+  /* header stays pinned to the top at all times */
 
   if(!RM){
   // hero parallax
